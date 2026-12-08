@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Canva Workspace — Guidebook_1_HAsWBkwb</title>
+<style>
+  :root {
+    --bg: #070b14; --surface: rgba(17, 24, 44, 0.82); --surface-2: rgba(26, 36, 64, 0.72);
+    --border: rgba(99, 102, 241, 0.24); --text: #f1f5f9; --muted: #94a3b8;
+    --accent: #6366f1; --accent-2: #22d3ee; --ok: #10b981; --warn: #f59e0b;
+    --pill-bg: rgba(34, 211, 238, 0.14); --pill-txt: #67e8f9;
+  }
+  [data-theme="light"] {
+    --bg: #f1f5f9; --surface: rgba(255, 255, 255, 0.9); --surface-2: #f8fafc;
+    --border: rgba(79, 70, 229, 0.18); --text: #0f172a; --muted: #64748b;
+    --accent: #4f46e5; --accent-2: #0891b2; --ok: #059669; --warn: #d97706;
+    --pill-bg: #e0f2fe; --pill-txt: #0369a1;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    background-image: radial-gradient(circle at 15% 10%, rgba(99,102,241,0.16), transparent 38%),
+                      radial-gradient(circle at 85% 20%, rgba(34,211,238,0.12), transparent 36%);
+    color: var(--text); line-height: 1.6; min-height: 100vh;
+  }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 22px 16px 72px; }
+  .topbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+  .brand { font-size: 1.35rem; font-weight: 800; letter-spacing: -0.02em; display: flex; align-items: center; gap: 8px; }
+  .brand span { background: linear-gradient(90deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn {
+    border: 1px solid var(--border); background: var(--surface); color: var(--text);
+    padding: 8px 13px; border-radius: 10px; font-weight: 600; font-size: 0.85rem;
+    cursor: pointer; transition: 0.18s ease; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+    backdrop-filter: blur(10px);
+  }
+  .btn:hover { border-color: var(--accent-2); transform: translateY(-1px); }
+  .btn-primary { background: linear-gradient(135deg, var(--accent), #4338ca); border-color: transparent; color: #fff; }
+  .btn-ok { background: var(--ok); border-color: var(--ok); color: #fff; }
+  .meta-box {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+    padding: 16px 20px; margin-bottom: 18px; display: grid; gap: 8px; backdrop-filter: blur(12px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.18);
+  }
+  .meta-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+  .badge {
+    background: var(--surface-2); border: 1px solid var(--border); border-radius: 99px;
+    padding: 5px 12px; font-size: 0.84rem; color: var(--muted);
+  }
+  .badge strong { color: var(--text); }
+  .badge.deadline { border-color: rgba(245,158,11,0.45); color: var(--warn); }
+  .prog-wrap { margin-top: 6px; }
+  .prog-label { font-size: 0.82rem; color: var(--muted); margin-bottom: 5px; display: flex; justify-content: space-between; }
+  .prog-bar { height: 9px; border-radius: 99px; background: var(--surface-2); overflow: hidden; border: 1px solid var(--border); }
+  .prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--ok)); transition: width 0.28s ease; }
+  .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+  .tab {
+    padding: 10px 16px; border-radius: 12px; border: 1px solid transparent; background: transparent;
+    color: var(--muted); font-weight: 700; cursor: pointer; font-size: 0.92rem; transition: 0.18s;
+  }
+  .tab.active { background: var(--surface); color: var(--text); border-color: var(--border); box-shadow: 0 6px 18px rgba(0,0,0,0.16); }
+  .search-row { display: flex; gap: 8px; margin-bottom: 12px; }
+  .search-inp {
+    flex: 1; padding: 10px 14px; border-radius: 12px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--text); font-size: 0.92rem; outline: none;
+  }
+  .search-inp:focus { border-color: var(--accent-2); }
+  .page { display: none; }
+  .page.active { display: grid; gap: 14px; }
+  .vis-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+    padding: 16px 18px; transition: 0.2s ease; backdrop-filter: blur(10px);
+  }
+  .card.done { border-color: rgba(16,185,129,0.6); box-shadow: 0 0 0 1px rgba(16,185,129,0.2); }
+  .card-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+  .card-title { font-weight: 700; font-size: 1rem; color: var(--accent-2); }
+  .card-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+  .card-body { white-space: pre-wrap; font-size: 0.94rem; color: var(--text); margin: 0; font-family: inherit; }
+  .pill {
+    display: inline-block; background: var(--pill-bg); color: var(--pill-txt); border: 1px solid rgba(34,211,238,0.28);
+    padding: 4px 12px; border-radius: 99px; font-weight: 700; font-size: 0.85rem; margin: 4px 6px 4px 0;
+    cursor: pointer; transition: 0.15s;
+  }
+  .pill:hover { transform: scale(1.04); border-color: var(--accent-2); }
+  .qr-box { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; }
+  .qr-img { width: 160px; height: 160px; border-radius: 12px; background: #fff; padding: 8px; }
+  .toast {
+    position: fixed; bottom: 20px; right: 20px; background: var(--ok); color: #fff;
+    padding: 10px 18px; border-radius: 12px; font-weight: 700; font-size: 0.9rem;
+    opacity: 0; transform: translateY(10px); transition: 0.2s ease; pointer-events: none; z-index: 99;
+    box-shadow: 0 8px 24px rgba(16,185,129,0.35);
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="brand">🎨 Canva <span>Workspace</span></div>
+    <div class="actions">
+      <button class="btn" onclick="toggleTheme()">🌓 Tema</button>
+      <button class="btn" onclick="resetProgress()">🔄 Reset</button>
+      <button class="btn btn-primary" onclick="copyAll()">📋 Salin Semua</button>
+    </div>
+  </div>
+
+  <div class="meta-box">
+    <div class="meta-grid" id="metaGrid"></div>
+    <div class="prog-wrap">
+      <div class="prog-label"><span>Progres Tempel ke Canva</span><span id="progTxt">0/0 blok</span></div>
+      <div class="prog-bar"><div class="prog-fill" id="progFill"></div></div>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab(0)">1️⃣ Copywriting Final</button>
+    <button class="tab" onclick="switchTab(1)">2️⃣ Saran Visual & Shape</button>
+    <button class="tab" onclick="switchTab(2)">3️⃣ Aset, QR & Dapus</button>
+  </div>
+
+  <div class="page active" id="page0">
+    <div class="search-row">
+      <input class="search-inp" id="searchBox" placeholder="🔍 Cari blok atau kata kunci di naskah..." oninput="filterCards()" />
+    </div>
+    <div id="cardsWrap" style="display:grid;gap:14px;"></div>
+  </div>
+  <div class="page" id="page1"></div>
+  <div class="page" id="page2"></div>
+</div>
+<div class="toast" id="toast">✅ Tersalin ke clipboard!</div>
+
+<script>
+const DATA = {"slug": "Guidebook_1_HAsWBkwb", "meta": ["Jenis & Ukuran : Infografis A3", "Tema : The Oral-Systemic Connection: Bridging Oral Health and Overall Well Being", "Sub Tema : -", "Judul : -", "Deadline : 11 January 2027, 23:59 WIB"], "sections": ["Mohon maaf, naskah copywriting infografis yang ingin dirapikan belum disertakan. Berdasarkan instruksi Anda, proses *hard stop* dan validasi blokir sedang aktif karena prasyarat data (seperti jurnal ilmiah, Sub Tema, Concept Strategist, dan Kerangka Blok) belum terpenuhi. \n\nSilakan kirimkan naskah copywriting atau hasil ekstraksi data yang sudah lengkap sesuai format 4 Field Wajib, dan saya akan langsung merapikannya untuk Anda!"], "shape": "**⚠️ TIDAK DAPAT DIEKSEKUSI: Naskah Final Tidak Tersedia**\n\nTeks yang Anda lampirkan **bukan naskah copywriting**, melainkan **pesan error/validasi sistem** yang menyatakan prasyarat data belum terpenuhi (jurnal ilmiah, Sub Tema, Concept Strategist, Kerangka Blok belum ada).\n\n**Alasan Blokir:**\n1.  Tidak ada **blok konten** (Latar Belakang, Tahukah Kamu, Faktanya, Blok 4 Poin, Perbandingan, Alur, Akronim, Penutup) untuk dianalisis.\n2.  Tidak ada **frasa/fakta spesifik** dari naskah untuk dijadikan *Highlight Pill*.\n\n---\n\n**🎯 Langkah Selanjutnya (Wajib):**\nKirimkan **Naskah Copywriting Final yang sudah lengkap** (bukan brief/briefing, bukan error log) dengan struktur blok yang jelas. Format minimal:\n\n```text\n[JUDUL INFOGRAFIS]\n\n[LATAR BELAKANG / APA ITU]\n[Isi paragraf/poin lengkap...]\n\n[TAHUKAH KAMU?]\n[Data angka/fakta mengejutkan...]\n\n[FAKTA NYA!]\n[Statistik/perbandingan data...]\n\n[BLOK 4 POIN: TANTANGAN / DAMPAK / SOLUSI]\n1. [Poin 1]\n2. [Poin 2]\n3. [Poin 3]\n4. [Poin 4]\n\n[BLOK PERBANDINGAN]\n[Konten kolom kiri vs kanan...]\n\n[BLOK ALUR / CARA KERJA / ROADMAP]\n1. [Tahap 1]\n2. [Tahap 2]\n...\n\n[BLOK AKRONIM / PROTOKOL]\n[Huruf & Makna...]\n\n[PENUTUP / KESIMPULAN]\n[Kalimat penutup + CTA...]\n```\n\n**Saya siap eksekusi 1 menit setelah naskah asli diterima.**", "driveUrl": "https://drive.google.com/drive/folders/1vGi9GtmVypvKb-L0ucZ1QPDDGYunEAQ6?usp=sharing", "logoUrls": [], "dapusUrl": "https://dzakwan974-gif.github.io/dapus/Guidebook_1_HAsWBkwb-20261208-2224.pdf", "qrDataUri": "data:image/png;base64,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"};
+const STORE_KEY = "canva_ws_v2_" + DATA.slug;
+let copiedSet = new Set(JSON.parse(localStorage.getItem(STORE_KEY) || "[]"));
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg || "✅ Tersalin ke clipboard!";
+  t.classList.add("show");
+  setTimeout(() => t.classList.remove("show"), 1800);
+}
+
+function toggleTheme() {
+  const cur = document.documentElement.getAttribute("data-theme");
+  document.documentElement.setAttribute("data-theme", cur === "dark" ? "light" : "dark");
+}
+
+function switchTab(idx) {
+  document.querySelectorAll(".tab").forEach((el, i) => el.classList.toggle("active", i === idx));
+  document.querySelectorAll(".page").forEach((el, i) => el.classList.toggle("active", i === idx));
+}
+
+function updateProgress() {
+  const tot = DATA.sections.length;
+  const done = copiedSet.size;
+  document.getElementById("progTxt").textContent = `${done}/${tot} blok`;
+  document.getElementById("progFill").style.width = tot ? `${Math.round(done * 100 / tot)}%` : "0%";
+}
+
+function resetProgress() {
+  copiedSet.clear();
+  localStorage.removeItem(STORE_KEY);
+  document.querySelectorAll("#cardsWrap .card").forEach(c => c.classList.remove("done"));
+  document.querySelectorAll(".btn-done-mark").forEach(b => { b.className = "btn btn-done-mark"; b.textContent = "📋 Salin Isi"; });
+  updateProgress();
+  showToast("🔄 Progres direset!");
+}
+
+async function copyText(txt, idx, markMsg) {
+  try { await navigator.clipboard.writeText(txt); }
+  catch {
+    const ta = document.createElement("textarea");
+    ta.value = txt; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove();
+  }
+  if (idx !== undefined) {
+    copiedSet.add(idx);
+    localStorage.setItem(STORE_KEY, JSON.stringify([...copiedSet]));
+    const card = document.getElementById("card_" + idx);
+    const btn = document.getElementById("btn_" + idx);
+    if (card) card.classList.add("done");
+    if (btn) { btn.className = "btn btn-ok btn-done-mark"; btn.textContent = "✅ Tersalin"; }
+    updateProgress();
+  }
+  showToast(markMsg || "✅ Tersalin ke clipboard!");
+}
+
+function copyAll() {
+  copyText(DATA.sections.join("\n\n============================\n\n"), undefined, "✅ Semua blok tersalin!");
+}
+
+function filterCards() {
+  const q = document.getElementById("searchBox").value.toLowerCase().trim();
+  document.querySelectorAll("#cardsWrap .card").forEach(c => {
+    c.style.display = !q || c.dataset.search.includes(q) ? "" : "none";
+  });
+}
+
+function pickVisualIcon(line) {
+  const l = line.toLowerCase();
+  if (l.includes("grafik") || l.includes("sumbu")) return "📊";
+  if (l.includes("versus") || l.includes("vs")) return "🆚";
+  if (l.includes("big number") || l.includes("angka")) return "🔢";
+  if (l.includes("siklus") || l.includes("alur") || l.includes("panah") || l.includes("roadmap")) return "🔄";
+  if (l.includes("grid")) return "🧩";
+  if (l.includes("akronim")) return "🔠";
+  if (l.includes("qr") || l.includes("banner")) return "🏁";
+  return "📌";
+}
+
+(function init() {
+  const mg = document.getElementById("metaGrid");
+  DATA.meta.forEach(line => {
+    const div = document.createElement("div");
+    const isDl = line.toLowerCase().startsWith("deadline");
+    div.className = "badge" + (isDl ? " deadline" : "");
+    const parts = line.split(":");
+    if (parts.length > 1) {
+      div.innerHTML = `${isDl ? "⏰ " : ""}<strong>${parts[0].trim()}:</strong> ${parts.slice(1).join(":").trim()}`;
+    } else div.textContent = line;
+    mg.appendChild(div);
+  });
+
+  const cw = document.getElementById("cardsWrap");
+  DATA.sections.forEach((sec, idx) => {
+    const lines = sec.split("\n");
+    const title = lines[0] || `Blok ${idx + 1}`;
+    const bodyOnly = lines.slice(1).join("\n").trim() || sec;
+    const isDone = copiedSet.has(idx);
+    const card = document.createElement("div");
+    card.className = "card" + (isDone ? " done" : "");
+    card.id = "card_" + idx;
+    card.dataset.search = sec.toLowerCase();
+    card.innerHTML = `
+      <div class="card-head">
+        <div class="card-title">${idx + 1}. ${title.replace(/</g, "&lt;")}</div>
+        <div class="card-btns">
+          <button class="btn ${isDone ? "btn-ok" : ""} btn-done-mark" id="btn_${idx}">${isDone ? "✅ Tersalin" : "📋 Salin Isi"}</button>
+          <button class="btn" id="btn_full_${idx}">📑 + Judul</button>
+        </div>
+      </div>
+      <pre class="card-body"></pre>
+    `;
+    card.querySelector(".card-body").textContent = sec;
+    card.querySelector(`#btn_${idx}`).onclick = () => copyText(bodyOnly, idx, "✅ Isi blok tersalin!");
+    card.querySelector(`#btn_full_${idx}`).onclick = () => copyText(sec, idx, "✅ Judul + isi tersalin!");
+    cw.appendChild(card);
+  });
+
+  // Tab 2: Saran Visual per Section (grid kartu) + Shape Pills (klik untuk salin)
+  const p1 = document.getElementById("page1");
+  const rawShape = DATA.shape;
+  const parts = rawShape.split(/BAGIAN 2[^\n]*/i);
+  const visPart = (parts[0] || "").replace(/\*?BAGIAN 1[^\n]*\n?/i, "").trim();
+  const pillPart = (parts[1] || "").trim();
+
+  const visGrid = document.createElement("div");
+  visGrid.className = "vis-grid";
+  visPart.split("\n").filter(l => l.trim().startsWith("-") || l.includes(":")).forEach(line => {
+    const clean = line.replace(/^[-•*]\s*/, "").replace(/\*\*/g, "").trim();
+    if (!clean) return;
+    const c = document.createElement("div");
+    c.className = "card";
+    const sp = clean.split(":");
+    const head = sp[0].trim();
+    const desc = sp.slice(1).join(":").trim();
+    c.innerHTML = `<div class="card-title">${pickVisualIcon(clean)} ${head.replace(/</g, "&lt;")}</div><p class="card-body" style="margin-top:6px;">${(desc || clean).replace(/</g, "&lt;")}</p>`;
+    visGrid.appendChild(c);
+  });
+  if (visGrid.children.length) p1.appendChild(visGrid);
+
+  const pillCard = document.createElement("div");
+  pillCard.className = "card";
+  pillCard.innerHTML = `<div class="card-head"><div class="card-title">🖍️ Shape Highlight Pill (Klik frasa untuk salin)</div><button class="btn" onclick="copyText(DATA.shape)">📋 Salin Teks</button></div><div id="pillArea"></div>`;
+  const pa = pillCard.querySelector("#pillArea");
+  const pillSource = pillPart || rawShape;
+  pillSource.split("\n").forEach(line => {
+    const t = line.trim();
+    if (!t) return;
+    if (t.startsWith("**") && t.endsWith("**")) {
+      const h = document.createElement("div");
+      h.style.cssText = "font-weight:700;margin-top:10px;color:var(--accent-2);";
+      h.textContent = t.replace(/\*\*/g, "");
+      pa.appendChild(h);
+    } else if (t.includes(",")) {
+      const row = document.createElement("div");
+      t.split(",").forEach(ph => {
+        const cleanPh = ph.trim();
+        if (!cleanPh) return;
+        const sp = document.createElement("span");
+        sp.className = "pill";
+        sp.textContent = cleanPh;
+        sp.onclick = () => copyText(cleanPh, undefined, `✅ "${cleanPh}" tersalin!`);
+        row.appendChild(sp);
+      });
+      pa.appendChild(row);
+    } else {
+      const d = document.createElement("div");
+      d.className = "meta-row";
+      d.textContent = t.replace(/\*\*/g, "");
+      pa.appendChild(d);
+    }
+  });
+  p1.appendChild(pillCard);
+
+  // Tab 3: Aset, QR & Daftar Pustaka
+  const p2 = document.getElementById("page2");
+  const qrCard = document.createElement("div");
+  qrCard.className = "card";
+  let qrHtml = `<div class="card-head"><div class="card-title">🔗 Aset Lomba, QR & Daftar Pustaka</div></div><div class="qr-box">`;
+  if (DATA.qrDataUri) {
+    qrHtml += `<img class="qr-img" src="${DATA.qrDataUri}" alt="QR Daftar Pustaka" />`;
+  }
+  qrHtml += `<div style="display:grid;gap:10px;">`;
+  if (DATA.qrDataUri) {
+    qrHtml += `<a class="btn btn-primary" href="${DATA.qrDataUri}" download="QR_Daftar_Pustaka_${DATA.slug}.png">⬇️ Download QR PNG</a>`;
+  }
+  if (DATA.dapusUrl && DATA.dapusUrl.startsWith("http")) {
+    qrHtml += `<a class="btn" href="${DATA.dapusUrl}" target="_blank">📄 Buka Daftar_Pustaka.pdf</a>`;
+  }
+  if (DATA.driveUrl && DATA.driveUrl.startsWith("http")) {
+    qrHtml += `<a class="btn" href="${DATA.driveUrl}" target="_blank">📂 Buka Google Drive (Data-${DATA.slug})</a>`;
+  }
+  DATA.logoUrls.forEach((u, i) => {
+    qrHtml += `<a class="btn" href="${u}" target="_blank">🏷️ Link Logo Wajib ${i + 1}</a>`;
+  });
+  qrHtml += `</div></div>`;
+  qrCard.innerHTML = qrHtml;
+  p2.appendChild(qrCard);
+
+  updateProgress();
+})();
+</script>
+</body>
+</html>
