@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+<title>Wann Lomba — Guidebook_1BRB8Mp7L1</title>
+<style>
+  :root {
+    --bg: #060913; --bg-2: #0c1224; --surface: rgba(15, 23, 42, 0.84); --surface-2: rgba(30, 41, 59, 0.68);
+    --border: rgba(99, 102, 241, 0.22); --border-hi: rgba(34, 211, 238, 0.45);
+    --text: #f8fafc; --muted: #94a3b8; --soft: #cbd5e1;
+    --accent: #6366f1; --accent-2: #22d3ee; --accent-3: #a855f7;
+    --ok: #10b981; --warn: #f59e0b; --danger: #ef4444;
+    --pill-bg: rgba(34, 211, 238, 0.12); --pill-txt: #67e8f9;
+    --shadow: 0 12px 32px rgba(0, 0, 0, 0.32);
+    --fs-body: 0.92rem;
+  }
+  [data-theme="light"] {
+    --bg: #f1f5f9; --bg-2: #e2e8f0; --surface: rgba(255, 255, 255, 0.92); --surface-2: #f8fafc;
+    --border: rgba(79, 70, 229, 0.16); --border-hi: rgba(8, 145, 178, 0.45);
+    --text: #0f172a; --muted: #64748b; --soft: #334155;
+    --accent: #4f46e5; --accent-2: #0891b2; --accent-3: #9333ea;
+    --ok: #059669; --warn: #d97706; --danger: #dc2626;
+    --pill-bg: #e0f2fe; --pill-txt: #0369a1;
+    --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { overflow-x: hidden; }
+  body {
+    margin: 0; font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.55; min-height: 100dvh;
+    background-image:
+      radial-gradient(600px circle at 10% 0%, rgba(99, 102, 241, 0.18), transparent 55%),
+      radial-gradient(500px circle at 92% 8%, rgba(34, 211, 238, 0.14), transparent 50%),
+      radial-gradient(500px circle at 50% 100%, rgba(168, 85, 247, 0.10), transparent 55%);
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 14px 14px 86px; }
+  .topbar {
+    position: sticky; top: 8px; z-index: 40;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 10px 14px; border-radius: 16px; margin-bottom: 14px;
+    background: var(--surface); border: 1px solid var(--border);
+    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); box-shadow: var(--shadow);
+  }
+  .brand-wrap { display: flex; align-items: center; gap: 9px; min-width: 0; }
+  .brand-logo {
+    width: 34px; height: 34px; border-radius: 10px; flex-shrink: 0;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    display: grid; place-items: center; font-size: 1.1rem; color: #fff;
+  }
+  .brand-txt { min-width: 0; }
+  .brand-name { font-size: 1.05rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; }
+  .brand-name span { background: linear-gradient(90deg, var(--accent-2), var(--accent-3)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .brand-sub { font-size: 0.72rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px; }
+  .actions { display: flex; gap: 6px; align-items: center; flex-shrink: 0; }
+  .btn {
+    border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+    padding: 7px 11px; border-radius: 10px; font-weight: 600; font-size: 0.8rem;
+    cursor: pointer; transition: 0.16s ease; text-decoration: none;
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    white-space: nowrap;
+  }
+  .btn:hover { border-color: var(--border-hi); transform: translateY(-1px); }
+  .btn-icon { padding: 7px 9px; }
+  .btn-primary { background: linear-gradient(135deg, var(--accent), #4338ca); border-color: transparent; color: #fff; }
+  .btn-ok { background: var(--ok); border-color: var(--ok); color: #fff; }
+  .btn-ghost { background: transparent; }
+  .meta-box {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+    padding: 14px; margin-bottom: 14px; backdrop-filter: blur(12px); box-shadow: var(--shadow);
+  }
+  .meta-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  @media (max-width: 640px) { .meta-grid { grid-template-columns: 1fr; } }
+  .meta-item {
+    background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px;
+    padding: 9px 12px; display: flex; flex-direction: column; gap: 3px;
+  }
+  .meta-item.wide { grid-column: 1 / -1; }
+  .meta-item.deadline { border-color: rgba(245, 158, 11, 0.45); background: rgba(245, 158, 11, 0.08); }
+  .meta-k { font-size: 0.68rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent-2); display: flex; justify-content: space-between; align-items: center; }
+  .meta-item.deadline .meta-k { color: var(--warn); }
+  .meta-v { font-size: 0.85rem; color: var(--text); font-weight: 600; word-break: break-word; }
+  .mini-copy { border: none; background: transparent; color: var(--muted); cursor: pointer; font-size: 0.72rem; padding: 0 4px; font-weight: 700; }
+  .prog-wrap { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); }
+  .prog-label { font-size: 0.78rem; color: var(--muted); margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; font-weight: 600; }
+  .prog-pct { color: var(--accent-2); font-weight: 800; }
+  .prog-bar { height: 8px; border-radius: 99px; background: var(--surface-2); overflow: hidden; border: 1px solid var(--border); }
+  .prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--ok)); transition: width 0.3s cubic-bezier(.4,0,.2,1); }
+  .tabs {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+    padding: 5px; margin-bottom: 14px;
+  }
+  .tab {
+    padding: 9px 6px; border-radius: 10px; border: none; background: transparent;
+    color: var(--muted); font-weight: 700; cursor: pointer; font-size: 0.78rem;
+    display: flex; align-items: center; justify-content: center; gap: 5px;
+  }
+  .tab.active {
+    background: linear-gradient(135deg, rgba(99,102,241,0.22), rgba(34,211,238,0.16));
+    color: var(--text); border: 1px solid var(--border-hi);
+  }
+  .tab-badge { font-size: 0.68rem; padding: 1px 6px; border-radius: 99px; background: var(--surface-2); color: var(--accent-2); }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; align-items: center; }
+  .search-inp {
+    flex: 1; min-width: 190px; padding: 9px 13px; border-radius: 11px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--text); font-size: 0.86rem; outline: none;
+  }
+  .filter-group { display: flex; gap: 5px; }
+  .fchip {
+    padding: 6px 10px; border-radius: 9px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--muted); font-size: 0.75rem; font-weight: 700; cursor: pointer;
+  }
+  .fchip.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .page { display: none; }
+  .page.active { display: grid; gap: 12px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+    padding: 14px 16px; box-shadow: 0 4px 18px rgba(0,0,0,0.12);
+  }
+  .card.done { border-color: rgba(16, 185, 129, 0.55); background: linear-gradient(180deg, rgba(16,185,129,0.06), var(--surface)); }
+  .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+  .card-title-wrap { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 180px; }
+  .num-badge {
+    width: 26px; height: 26px; border-radius: 8px; flex-shrink: 0;
+    background: rgba(99, 102, 241, 0.18); border: 1px solid var(--border);
+    color: var(--accent-2); font-size: 0.75rem; font-weight: 800; display: grid; place-items: center;
+  }
+  .card.done .num-badge { background: rgba(16,185,129,0.2); border-color: var(--ok); color: var(--ok); }
+  .card-title { font-weight: 800; font-size: 0.96rem; color: var(--text); line-height: 1.3; }
+  .wc-tag { font-size: 0.7rem; color: var(--muted); font-weight: 600; background: var(--surface-2); padding: 2px 7px; border-radius: 99px; border: 1px solid var(--border); }
+  .card-btns { display: flex; gap: 5px; flex-wrap: wrap; }
+  .rich-body { display: grid; gap: 7px; font-size: var(--fs-body); color: var(--soft); }
+  .big-stat {
+    background: linear-gradient(135deg, rgba(99,102,241,0.16), rgba(34,211,238,0.12));
+    border: 1px solid var(--border-hi); border-radius: 11px; padding: 8px 12px;
+    color: var(--text); font-weight: 800; font-size: 1rem;
+  }
+  .chart-box {
+    background: var(--surface-2); border-left: 3px solid var(--accent-2);
+    border-radius: 8px; padding: 7px 11px; font-size: 0.84rem; color: var(--text);
+  }
+  .line-txt { white-space: pre-wrap; word-break: break-word; }
+  .vis-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; }
+  .vis-tag {
+    display: inline-block; font-size: 0.68rem; font-weight: 800; letter-spacing: 0.05em;
+    text-transform: uppercase; padding: 2px 8px; border-radius: 6px;
+    background: rgba(168, 85, 247, 0.16); color: #d8b4fe; margin-bottom: 6px;
+  }
+  [data-theme="light"] .vis-tag { color: #7e22ce; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: var(--pill-bg); color: var(--pill-txt); border: 1px solid rgba(34,211,238,0.28);
+    padding: 5px 12px; border-radius: 99px; font-weight: 700; font-size: 0.82rem; margin: 4px 6px 4px 0;
+    cursor: pointer;
+  }
+  .pill.used { background: rgba(16,185,129,0.18); color: var(--ok); border-color: var(--ok); }
+  .qr-box { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+  .qr-img { width: 150px; height: 150px; border-radius: 14px; background: #fff; padding: 8px; }
+  .chk-item {
+    display: flex; align-items: center; gap: 10px; padding: 9px 11px; border-radius: 11px;
+    background: var(--surface-2); border: 1px solid var(--border); cursor: pointer; font-size: 0.86rem;
+  }
+  .chk-item input { accent-color: var(--ok); width: 16px; height: 16px; }
+  .chk-item.checked { opacity: 0.65; text-decoration: line-through; }
+  .toast {
+    position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%) translateY(14px);
+    background: var(--ok); color: #fff; padding: 9px 18px; border-radius: 99px;
+    font-weight: 700; font-size: 0.84rem; opacity: 0; transition: 0.2s ease; pointer-events: none; z-index: 99;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="brand-wrap">
+      <div class="brand-logo">⚡</div>
+      <div class="brand-txt">
+        <div class="brand-name">Wann <span>Lomba</span></div>
+        <div class="brand-sub" id="brandSlug">Workspace Studio</div>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn btn-icon" onclick="cycleFontSize()" title="Ukuran Teks">Aa</button>
+      <button class="btn btn-icon" onclick="toggleTheme()" title="Tema Gelap/Terang">🌓</button>
+      <button class="btn btn-icon" onclick="resetProgress()" title="Reset Progres">🔄</button>
+      <button class="btn btn-primary" onclick="copyAll()">📋 Salin Semua</button>
+    </div>
+  </div>
+  <div class="meta-box">
+    <div class="meta-grid" id="metaGrid"></div>
+    <div class="prog-wrap">
+      <div class="prog-label">
+        <span>Progres Tempel ke Canva</span>
+        <span><span class="prog-pct" id="progPct">0%</span> · <span id="progTxt">0/0 blok</span></span>
+      </div>
+      <div class="prog-bar"><div class="prog-fill" id="progFill"></div></div>
+    </div>
+  </div>
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab(0)">📝 Copywriting <span class="tab-badge" id="cntBadge">0</span></button>
+    <button class="tab" onclick="switchTab(1)">🎨 Visual & Shape</button>
+    <button class="tab" onclick="switchTab(2)">📦 Aset & QR</button>
+  </div>
+  <div class="page active" id="page0">
+    <div class="toolbar">
+      <input class="search-inp" id="searchBox" placeholder="🔍 Cari blok atau kata kunci..." oninput="filterCards()" />
+      <div class="filter-group">
+        <button class="fchip active" onclick="setFilter('all', this)">Semua</button>
+        <button class="fchip" onclick="setFilter('todo', this)">Belum</button>
+        <button class="fchip" onclick="setFilter('done', this)">Selesai</button>
+      </div>
+    </div>
+    <div id="cardsWrap" style="display:grid;gap:12px;"></div>
+  </div>
+  <div class="page" id="page1"></div>
+  <div class="page" id="page2"></div>
+</div>
+<div class="toast" id="toast">✅ Tersalin!</div>
+
+<script>
+const DATA = {"slug": "Guidebook_1BRB8Mp7L1", "meta": ["Tugas tidak dapat dijalankan karena data input yang diberikan belum lengkap untuk menyusun metadata dan panduan visual secara akurat tanpa mengarang:", "1. **Bagian `Naskah Final` tidak berisi naskah infografis:**", "- Isi yang diberikan hanya berupa laporan penundaan dari tahap sebelumnya, bukan naskah *copywriting* final yang memuat **Judul**, **Sub Tema terpilih**, dan blok-blok section infografis.", "- Karena naskah dan section tidak tersedia, penyusunan **BAGIAN 1 (Saran Visual per Section)** berdasarkan blok `Naskah Final` serta pengambilan **TEPAT 3 frasa 2–3 kata persis dari naskah** untuk **BAGIAN 2 (Shape Infografis)** tidak dapat dilakukan.", "2. **Bagian `Kerangka & Storyboard Tahap 6` terpotong:**", "- Tabel kerangka blok berhenti pada baris ke-3 (*Tahukah Kamu?*) dan terpotong di tengah kalimat (`atau ris`), sehingga arahan visual untuk blok-blok selanjutnya belum tersedia.", "3. **Sub Tema terpilih belum dinyatakan secara eksplisit:**", "- Pada ringkasan guidebook terdapat 5 opsi sub tema, namun belum ada penetapan eksplisit sub tema mana yang dipilih pada naskah final.", "**Data yang perlu dilengkapi:**", "Silakan sertakan **Kerangka & Storyboard Tahap 6** secara utuh serta **Naskah Final** yang sudah lengkap (memuat Sub Tema terpilih, Judul Utama, dan seluruh blok isi infografis) agar output `` dan `"], "sections": ["Tugas parafrase final dan pemformatan naskah siap salin ke Canva **belum dapat dijalankan** karena isi pada bagian `Naskah hasil QA:` bukan merupakan naskah *copywriting* infografis yang sudah jadi, melainkan laporan penundaan audit QA dari tahap sebelumnya.\n\n### Celah yang Ditemukan\n1. **Tidak Ada Naskah Copywriting untuk Dipoles & Diformat:** Input tidak memuat **Tema**, **Sub Tema terpilih**, **Judul Utama**, maupun **blok-blok isi infografis** (seperti *Latar Belakang*, *Tahukah Kamu?*, *Faktanya!*, blok isi, *Kesimpulan*, serta baris `Sumber:`) yang dapat dipoles sesuai EYD V dan dipisahkan dengan `", "`.\n2. **Data & Rujukan Belum Lengkap di Tahap Sebelumnya:** Laporan QA tersebut menyebutkan masih adanya celah data yang belum terisi (rujukan K3 Islami untuk Blok 7, rujukan teknis ergonomi/jeda kerja untuk Blok 8, rincian Blok 5, serta bagian akhir data yang terpotong) dan berisi placeholder `[PERLU TAMBAHAN DATA: ...]`.\n3. **Larangan Mengarang & Placeholder:** Karena tidak ada teks naskah asli yang terverifikasi, menyusun atau memformat blok infografis baru secara sepihak akan melanggar aturan keakuratan fakta, angka, dan sitasi.\n\n### Langkah Selanjutnya\nSilakan tempelkan **naskah *copywriting* infografis lengkap hasil QA** (memuat Tema, Sub Tema, Judul, seluruh isi blok yang sudah terverifikasi tanpa placeholder, dan baris `Sumber:`) agar saya dapat langsung memoles bahasanya sesuai **EYD V** serta merapikannya dengan pemisah `", "` untuk disalin ke Canva."], "shape": "` dapat disusun sesuai format.", "driveUrl": "https://drive.google.com/drive/folders/1vGi9GtmVypvKb-L0ucZ1QPDDGYunEAQ6?usp=sharing", "logoUrls": ["https://drive.google.com/drive/folders/1__RmuDO_dA_99twlbqmgxwPgqv2aWQFS"], "dapusUrl": "https://dzakwan974-gif.github.io/dapus/Guidebook_1BRB8Mp7L1-20261211-2038.pdf", "qrDataUri": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAnwAAAJ8AQAAAABMlkH7AAAGFUlEQVR4nO2dW47kMAhFMZr/9A56/8uaHVRWwMgmxuCqn5FpyS3fo1IpncdVxQlNjDEpQqncnKtHBMF1OEEjAMF1OEEjAMF1OEEjAMF1+EzBYnwR3aV+OqXU5bGpet66bH+Wr3j4LznlVDhXjiCYAJ8n+Kd+XS/9Q224XKILclfjpPurLtyFLhlb1ZD1sHD4/qfMEFyG1yUiEExrw/J4VSrfIi/Sjy5XE76k8re77GbXus90OC5KBpyi4oDgMX7ZU+30Rc35yl1EF9Q7t+11ZfXUj0+W33fKDMFleF0iAsF8W5b2Xao5P05X/LN389HjCbw9dUdwUdbhBI0ABE9oQxLpj9C64J6cdU1dajv4Q+pu/UAKh+9/ygzBZXhdIgLBBMQZqXaN//tjwJZz4CQdA4IntCHJG7Zy7HR9/lO9cwB++YjbhiG4ry2/mlPublrXvbvdcZQ+Y8fDYctJcJZQB4IntCGZzYaesi73p2hnqk9n+Vmp+F4z/PIRtw1DcFNbVmwc2dy0M1Ld5TFnZ9HkXDn6y0lwllAHgie0IQ3z7BY6LTz7meM2Z63mTCFiBr98xm3DENwzV6Q0eyxtwUaT65o+lFy5i25qeSPF54oUXWg74CpnwCkqDgie0oYiUr5cOOv1pFub29X1dR+ROtvCgmAfImO/45RT4Vw5gmACfPr4Mj32G/JGtFM8PYH3NBKxJ22MLx902zAEt+0vk7dKC3n5qLUfgXrrRIuuQX85B07SMSB4QhvSME8f1LLAdRylmuPbzokj9nXSbcMQ3Db2Jc8EKP20CcvXi+LsiTqxose4niBYm7yM2BclwxBcho+uRXBN06BqjMtsVmPaas6KhbiFqOjOVWf/U2YILsPrEhEIJiA9ouVTuZ6H5x74GplgfeUIhUmIkmF8OQNOUXFA8IQ2JJ/lNUx15GSOmY8hV8TliRHmPB532zAEt60rIq1k39MR1sHlVmCkPVfrE3hb7t1qO77079rj/pFfyBBchtclIhDcuhYBGeaj7fG7r/fDT2F6BdkaXOV1OEEjAMET2pDCYLHLAPGP3GOTy8QeY8qCManTbhuG4OZtWFotzWqb+sitbrfXwfYRsPJd0z7DUS/dhKu8DidoBCB4Uu2+q3aHrXBfHXu6v7SD7DdV2ujz0zv2m55CnfufMkNwGV6XiEAwAXEzkSuWzdW/54zNtxJ/CuYv58GJWg0IntCGZAmcH+dNhOEns26Xgy0xsROxrzNuG4bgtrEvmaZExeyREOueym9eLqCNOHYOnKRjQPCENqRpetQo6hVnWIypzW8TLigUBNv/lBmCy/C6RASCCYjZrHuuHrMdY2m+URrIBqoMjC+nwXlSCgTPy8eWz9Me/YDymO3ovgX52GfdNgzBrW1Z8VU3Lb4do9xzkrb4wiO4yutwgkYAgie0Ifm4Vnh+nhxxzPWyb4kJYLDlM24bhuC+bXgXreDnKaWtLC3vq5fsG33kdghp3pe+Zr0ejqu8DidoBCB4QhtS6AvHCY8+ZD3Gqnyf2nrKiH2dddswBLdtw9I8cvkW+ftkYpu39b3j+q0THu+i/ppsCsYP/8I8OFGrAcF1OEHjdEEKIWs348kPP/ncsGkTzcNY+58yQ3AZXpeIQDAB8W98c7Hr6cVSPt1rCpGRt3rYcgKcIeKB4Hn1sZVYKXfOCrPgtqv9Raipe9ZtwxDctxbB9fkp2oz32WeOdJFt6v8WcJXX4QSNAARPaEMa7tbMNqaLfHhvxTQRUvwbXfc/ZYbgMrwuEYFgThsWQ8eXtXZfc9Pl++kjjyoiNtzc3XHRTZcOT+OirMMJGgEIntCG9FYUd35bXMVNePRd5mkkWuCXT7ltGILb2jK58pt+esVUaXNMh/SlSMjPs8BVXocTNAIQPNWWKRYO8l7bha+fTa/wdjnY8hm3DUNwf1uWqfx1LP/1MNk4+TA4rvI6nKARgOBJ762gwfOut/a6txHg0vW21b3wkforLX7mFzIEl+F1iQgE9651T27syVcBmvJD3P4+w1Pgl9PgPCkFgie0YXmLWa9x73/KDMFleF0iAsF1OEEjAMF1OEEjAMF19m/Df3l6RsCAEx+1AAAAAElFTkSuQmCC"};
+const STORE_KEY = "wann_lomba_v3_" + DATA.slug;
+const PILL_KEY = "wann_lomba_pills_" + DATA.slug;
+const CHK_KEY = "wann_lomba_chk_" + DATA.slug;
+
+let copiedSet = new Set(JSON.parse(localStorage.getItem(STORE_KEY) || "[]"));
+let usedPills = new Set(JSON.parse(localStorage.getItem(PILL_KEY) || "[]"));
+let chkSet = new Set(JSON.parse(localStorage.getItem(CHK_KEY) || "[]"));
+let activeFilter = "all";
+let fontSizes = ["0.92rem", "1.02rem", "0.84rem"];
+let fontIdx = 0;
+
+function isSafeHttpUrl(u) {
+  return typeof u === "string" && /^https?:\/\//i.test(u.trim());
+}
+
+function makeSafeLink(label, url, extraClass) {
+  const a = document.createElement("a");
+  a.className = extraClass || "btn";
+  a.textContent = label;
+  a.target = "_blank";
+  a.rel = "noopener noreferrer";
+  a.href = url;
+  return a;
+}
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg || "✅ Tersalin ke clipboard!";
+  t.classList.add("show");
+  setTimeout(() => t.classList.remove("show"), 1800);
+}
+
+function toggleTheme() {
+  const cur = document.documentElement.getAttribute("data-theme");
+  document.documentElement.setAttribute("data-theme", cur === "dark" ? "light" : "dark");
+}
+
+function cycleFontSize() {
+  fontIdx = (fontIdx + 1) % fontSizes.length;
+  document.documentElement.style.setProperty("--fs-body", fontSizes[fontIdx]);
+  showToast("🔡 Ukuran teks diperbarui");
+}
+
+function switchTab(idx) {
+  document.querySelectorAll(".tab").forEach((el, i) => el.classList.toggle("active", i === idx));
+  document.querySelectorAll(".page").forEach((el, i) => el.classList.toggle("active", i === idx));
+}
+
+function updateProgress() {
+  const tot = DATA.sections.length;
+  const done = copiedSet.size;
+  const pct = tot ? Math.round(done * 100 / tot) : 0;
+  document.getElementById("progTxt").textContent = `${done}/${tot} blok`;
+  document.getElementById("progPct").textContent = `${pct}%`;
+  document.getElementById("progFill").style.width = `${pct}%`;
+}
+
+function resetProgress() {
+  copiedSet.clear();
+  localStorage.removeItem(STORE_KEY);
+  document.querySelectorAll("#cardsWrap .card").forEach(c => c.classList.remove("done"));
+  document.querySelectorAll(".btn-done-mark").forEach(b => { b.className = "btn btn-done-mark"; b.textContent = "📋 Salin Isi"; });
+  updateProgress();
+  filterCards();
+  showToast("🔄 Progres direset!");
+}
+
+async function copyText(txt, idx, markMsg) {
+  try { await navigator.clipboard.writeText(txt); }
+  catch {
+    const ta = document.createElement("textarea");
+    ta.value = txt; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove();
+  }
+  if (idx !== undefined) {
+    copiedSet.add(idx);
+    localStorage.setItem(STORE_KEY, JSON.stringify([...copiedSet]));
+    const card = document.getElementById("card_" + idx);
+    const btn = document.getElementById("btn_" + idx);
+    if (card) card.classList.add("done");
+    if (btn) { btn.className = "btn btn-ok btn-done-mark"; btn.textContent = "✅ Tersalin"; }
+    updateProgress();
+    filterCards();
+  }
+  showToast(markMsg || "✅ Tersalin ke clipboard!");
+}
+
+function toggleDone(idx) {
+  const card = document.getElementById("card_" + idx);
+  const btn = document.getElementById("btn_" + idx);
+  if (copiedSet.has(idx)) {
+    copiedSet.delete(idx);
+    if (card) card.classList.remove("done");
+    if (btn) { btn.className = "btn btn-done-mark"; btn.textContent = "📋 Salin Isi"; }
+  } else {
+    copiedSet.add(idx);
+    if (card) card.classList.add("done");
+    if (btn) { btn.className = "btn btn-ok btn-done-mark"; btn.textContent = "✅ Tersalin"; }
+  }
+  localStorage.setItem(STORE_KEY, JSON.stringify([...copiedSet]));
+  updateProgress();
+  filterCards();
+}
+
+function copyAll() {
+  copyText(DATA.sections.join("\n\n============================\n\n"), undefined, "✅ Semua blok tersalin!");
+}
+
+function setFilter(mode, el) {
+  activeFilter = mode;
+  document.querySelectorAll(".fchip").forEach(b => b.classList.remove("active"));
+  if (el) el.classList.add("active");
+  filterCards();
+}
+
+function filterCards() {
+  const q = document.getElementById("searchBox").value.toLowerCase().trim();
+  document.querySelectorAll("#cardsWrap .card").forEach(c => {
+    const isDone = c.classList.contains("done");
+    const matchText = !q || c.dataset.search.includes(q);
+    const matchMode = activeFilter === "all" || (activeFilter === "done" && isDone) || (activeFilter === "todo" && !isDone);
+    c.style.display = matchText && matchMode ? "" : "none";
+  });
+}
+
+function pickVisualBadge(line) {
+  const l = line.toLowerCase();
+  if (l.includes("grafik") || l.includes("sumbu")) return ["📊", "CHART / GRAFIK"];
+  if (l.includes("versus") || l.includes("vs")) return ["🆚", "SPLIT VERSUS"];
+  if (l.includes("big number") || l.includes("angka") || l.includes("donat")) return ["🔢", "BIG NUMBER"];
+  if (l.includes("siklus") || l.includes("alur") || l.includes("panah") || l.includes("roadmap")) return ["🔄", "FLOW / ROADMAP"];
+  if (l.includes("grid") || l.includes("2x2") || l.includes("4 kartu")) return ["🧩", "GRID 2×2"];
+  if (l.includes("akronim")) return ["🔠", "AKRONIM"];
+  if (l.includes("qr") || l.includes("banner")) return ["🏁", "PENUTUP & QR"];
+  return ["🎨", "VISUAL CARD"];
+}
+
+function renderRichBody(container, secLines) {
+  const bodyLines = secLines.slice(1);
+  const linesToRender = bodyLines.length ? bodyLines : secLines;
+  let i = 0;
+  while (i < linesToRender.length) {
+    const ln = linesToRender[i].trim();
+    if (!ln) { i++; continue; }
+    if (/^big number\s*:/i.test(ln)) {
+      let val = ln.replace(/^big number\s*:/i, "").trim();
+      if (!val && i + 1 < linesToRender.length) { val = linesToRender[i + 1].trim(); i++; }
+      const box = document.createElement("div");
+      box.className = "big-stat";
+      box.textContent = "🔢 " + val;
+      container.appendChild(box);
+    } else if (/^(data grafik|sumbu x|sumbu y|x-axis|y-axis)/i.test(ln)) {
+      const box = document.createElement("div");
+      box.className = "chart-box";
+      box.textContent = "📊 " + ln;
+      container.appendChild(box);
+    } else {
+      const div = document.createElement("div");
+      div.className = "line-txt";
+      div.textContent = linesToRender[i];
+      container.appendChild(div);
+    }
+    i++;
+  }
+}
+
+(function init() {
+  document.getElementById("brandSlug").textContent = "Folder: Data-" + DATA.slug;
+  document.getElementById("cntBadge").textContent = DATA.sections.length;
+
+  const mg = document.getElementById("metaGrid");
+  DATA.meta.forEach(line => {
+    const parts = line.split(":");
+    const key = (parts[0] || "").trim();
+    const val = parts.slice(1).join(":").trim() || line;
+    const isDl = key.toLowerCase().includes("deadline");
+    const isWide = key.toLowerCase().includes("tema") || key.toLowerCase().includes("judul");
+    const item = document.createElement("div");
+    item.className = "meta-item" + (isDl ? " deadline" : "") + (isWide ? " wide" : "");
+
+    const mk = document.createElement("div");
+    mk.className = "meta-k";
+    const sp = document.createElement("span");
+    sp.textContent = (isDl ? "⏰ " : "") + key;
+    const btnC = document.createElement("button");
+    btnC.className = "mini-copy";
+    btnC.title = "Salin";
+    btnC.textContent = "📋 Salin";
+    btnC.onclick = () => copyText(val, undefined, `✅ ${key} tersalin!`);
+    mk.appendChild(sp);
+    mk.appendChild(btnC);
+
+    const mv = document.createElement("div");
+    mv.className = "meta-v";
+    mv.textContent = val;
+
+    item.appendChild(mk);
+    item.appendChild(mv);
+    mg.appendChild(item);
+  });
+
+  const cw = document.getElementById("cardsWrap");
+  DATA.sections.forEach((sec, idx) => {
+    const lines = sec.split("\n");
+    const title = lines[0] || `Blok ${idx + 1}`;
+    const bodyOnly = lines.slice(1).join("\n").trim() || sec;
+    const wc = sec.trim().split(/\s+/).filter(Boolean).length;
+    const isDone = copiedSet.has(idx);
+    const card = document.createElement("div");
+    card.className = "card" + (isDone ? " done" : "");
+    card.id = "card_" + idx;
+    card.dataset.search = sec.toLowerCase();
+
+    const head = document.createElement("div");
+    head.className = "card-head";
+    const tw = document.createElement("div");
+    tw.className = "card-title-wrap";
+    const nb = document.createElement("div");
+    nb.className = "num-badge";
+    nb.textContent = String(idx + 1).padStart(2, "0");
+    const tbox = document.createElement("div");
+    const ct = document.createElement("div");
+    ct.className = "card-title";
+    ct.textContent = title;
+    const wct = document.createElement("span");
+    wct.className = "wc-tag";
+    wct.textContent = `${wc} kata`;
+    tbox.appendChild(ct);
+    tbox.appendChild(wct);
+    tw.appendChild(nb);
+    tw.appendChild(tbox);
+
+    const btns = document.createElement("div");
+    btns.className = "card-btns";
+    const bDone = document.createElement("button");
+    bDone.className = `btn ${isDone ? "btn-ok" : ""} btn-done-mark`;
+    bDone.id = `btn_${idx}`;
+    bDone.textContent = isDone ? "✅ Tersalin" : "📋 Salin Isi";
+    bDone.onclick = () => copyText(bodyOnly, idx, "✅ Isi blok tersalin!");
+    const bFull = document.createElement("button");
+    bFull.className = "btn";
+    bFull.textContent = "📑 +Judul";
+    bFull.onclick = () => copyText(sec, idx, "✅ Judul + isi tersalin!");
+    const bChk = document.createElement("button");
+    bChk.className = "btn btn-icon btn-ghost";
+    bChk.title = "Tandai Selesai";
+    bChk.textContent = "✓";
+    bChk.onclick = () => toggleDone(idx);
+    btns.appendChild(bDone);
+    btns.appendChild(bFull);
+    btns.appendChild(bChk);
+
+    head.appendChild(tw);
+    head.appendChild(btns);
+
+    const rb = document.createElement("div");
+    rb.className = "rich-body";
+    renderRichBody(rb, lines);
+
+    card.appendChild(head);
+    card.appendChild(rb);
+    cw.appendChild(card);
+  });
+
+  const p1 = document.getElementById("page1");
+  const rawShape = DATA.shape;
+  const parts = rawShape.split(/BAGIAN 2[^\n]*/i);
+  const visPart = (parts[0] || "").replace(/\*?BAGIAN 1[^\n]*\n?/i, "").trim();
+  const pillPart = (parts[1] || "").trim();
+
+  const visGrid = document.createElement("div");
+  visGrid.className = "vis-grid";
+  visPart.split("\n").filter(l => l.trim().startsWith("-") || l.includes(":")).forEach(line => {
+    const clean = line.replace(/^[-•*]\s*/, "").replace(/\*\*/g, "").trim();
+    if (!clean) return;
+    const [ico, tag] = pickVisualBadge(clean);
+    const sp = clean.split(":");
+    const headTxt = sp[0].trim();
+    const descTxt = sp.slice(1).join(":").trim() || clean;
+    const c = document.createElement("div");
+    c.className = "card";
+    const vt = document.createElement("div");
+    vt.className = "vis-tag";
+    vt.textContent = `${ico} ${tag}`;
+    const ctitle = document.createElement("div");
+    ctitle.className = "card-title";
+    ctitle.style.marginBottom = "6px";
+    ctitle.textContent = headTxt;
+    const ltxt = document.createElement("div");
+    ltxt.className = "line-txt";
+    ltxt.style.cssText = "font-size:0.86rem;color:var(--soft);";
+    ltxt.textContent = descTxt;
+    c.appendChild(vt);
+    c.appendChild(ctitle);
+    c.appendChild(ltxt);
+    visGrid.appendChild(c);
+  });
+  if (visGrid.children.length) p1.appendChild(visGrid);
+
+  const pillCard = document.createElement("div");
+  pillCard.className = "card";
+  const pcHead = document.createElement("div");
+  pcHead.className = "card-head";
+  const pcTitle = document.createElement("div");
+  pcTitle.className = "card-title";
+  pcTitle.textContent = "🖍️ Shape Highlight Pill (Tap untuk salin & tandai)";
+  const btnPillAll = document.createElement("button");
+  btnPillAll.className = "btn";
+  btnPillAll.textContent = "📋 Salin Semua";
+  btnPillAll.onclick = () => copyText(pillPart || rawShape, undefined, "✅ Semua Shape tersalin!");
+  pcHead.appendChild(pcTitle);
+  pcHead.appendChild(btnPillAll);
+  const pa = document.createElement("div");
+  pillCard.appendChild(pcHead);
+  pillCard.appendChild(pa);
+
+  const pillSource = pillPart || rawShape;
+  pillSource.split("\n").forEach(line => {
+    const t = line.trim();
+    if (!t) return;
+    if (t.startsWith("**") && t.endsWith("**")) {
+      const h = document.createElement("div");
+      h.style.cssText = "font-weight:800;margin-top:12px;margin-bottom:4px;color:var(--accent-2);font-size:0.88rem;";
+      h.textContent = t.replace(/\*\*/g, "");
+      pa.appendChild(h);
+    } else if (t.includes(",")) {
+      const row = document.createElement("div");
+      t.split(",").forEach(ph => {
+        const cleanPh = ph.trim();
+        if (!cleanPh) return;
+        const sp = document.createElement("span");
+        sp.className = "pill" + (usedPills.has(cleanPh) ? " used" : "");
+        sp.textContent = (usedPills.has(cleanPh) ? "✓ " : "") + cleanPh;
+        sp.onclick = () => {
+          usedPills.add(cleanPh);
+          localStorage.setItem(PILL_KEY, JSON.stringify([...usedPills]));
+          sp.classList.add("used");
+          sp.textContent = "✓ " + cleanPh;
+          copyText(cleanPh, undefined, `✅ "${cleanPh}" tersalin!`);
+        };
+        row.appendChild(sp);
+      });
+      pa.appendChild(row);
+    } else {
+      const d = document.createElement("div");
+      d.className = "line-txt";
+      d.style.cssText = "font-size:0.86rem;color:var(--muted);";
+      d.textContent = t.replace(/\*\*/g, "");
+      pa.appendChild(d);
+    }
+  });
+  p1.appendChild(pillCard);
+
+  // Tab 3: Aset, QR, Dapus & Pre-Submit Checklist (100% safe DOM construction, zero innerHTML URLs)
+  const p2 = document.getElementById("page2");
+  const qrCard = document.createElement("div");
+  qrCard.className = "card";
+  const qHead = document.createElement("div");
+  qHead.className = "card-head";
+  const qTitle = document.createElement("div");
+  qTitle.className = "card-title";
+  qTitle.textContent = "🔗 Aset Lomba, QR & Daftar Pustaka";
+  const btnFolder = document.createElement("button");
+  btnFolder.className = "btn";
+  btnFolder.textContent = "📁 Salin Nama Folder";
+  btnFolder.onclick = () => copyText("Data-" + DATA.slug, undefined, "✅ Nama folder tersalin!");
+  qHead.appendChild(qTitle);
+  qHead.appendChild(btnFolder);
+
+  const qBox = document.createElement("div");
+  qBox.className = "qr-box";
+  if (typeof DATA.qrDataUri === "string" && DATA.qrDataUri.startsWith("data:image/png;base64,")) {
+    const img = document.createElement("img");
+    img.className = "qr-img";
+    img.src = DATA.qrDataUri;
+    img.alt = "QR Daftar Pustaka";
+    qBox.appendChild(img);
+  }
+  const btnGroup = document.createElement("div");
+  btnGroup.style.cssText = "display:flex;flex-wrap:wrap;gap:8px;flex:1;";
+  if (typeof DATA.qrDataUri === "string" && DATA.qrDataUri.startsWith("data:image/png;base64,")) {
+    const dlA = document.createElement("a");
+    dlA.className = "btn btn-primary";
+    dlA.href = DATA.qrDataUri;
+    dlA.download = `QR_Daftar_Pustaka_${DATA.slug}.png`;
+    dlA.textContent = "⬇️ Download QR PNG";
+    btnGroup.appendChild(dlA);
+  }
+  if (isSafeHttpUrl(DATA.dapusUrl)) {
+    btnGroup.appendChild(makeSafeLink("📄 Buka Daftar_Pustaka.pdf", DATA.dapusUrl));
+  }
+  if (isSafeHttpUrl(DATA.driveUrl)) {
+    btnGroup.appendChild(makeSafeLink("📂 Buka Google Drive", DATA.driveUrl));
+  }
+  (DATA.logoUrls || []).forEach((u, i) => {
+    if (isSafeHttpUrl(u)) {
+      btnGroup.appendChild(makeSafeLink(`🏷️ Logo Wajib ${i + 1}`, u));
+    }
+  });
+  qBox.appendChild(btnGroup);
+  qrCard.appendChild(qHead);
+  qrCard.appendChild(qBox);
+  p2.appendChild(qrCard);
+
+  const chkItems = [
+    "Ukuran kanvas, orientasi & rasio visual:teks (±60:40) sesuai guidebook",
+    "Semua logo wajib & identitas peserta sesuai aturan (terpasang rapi / anonim)",
+    "QR Code Daftar_Pustaka.pdf terpasang (link publik bebas login) & lulus tes scan HP",
+    "Keterbacaan font pada zoom 100%, kontras warna & tidak ada teks terpotong",
+    "Bahasa (EYD V / English Grammar), Sitasi Kanvas & angka sudah dicek ulang",
+    "Export DPI/format/batas MB & nama file sesuai aturan lomba (kirim PNG ke bot untuk Audit Desain)"
+  ];
+  const chkCard = document.createElement("div");
+  chkCard.className = "card";
+  const chkHead = document.createElement("div");
+  chkHead.className = "card-head";
+  const chkTitle = document.createElement("div");
+  chkTitle.className = "card-title";
+  chkTitle.textContent = "✅ Checklist Pra-Submit Lomba";
+  chkHead.appendChild(chkTitle);
+  const cl = document.createElement("div");
+  cl.style.cssText = "display:grid;gap:8px;";
+  chkCard.appendChild(chkHead);
+  chkCard.appendChild(cl);
+  chkItems.forEach((txt, idx) => {
+    const lbl = document.createElement("label");
+    const isC = chkSet.has(idx);
+    lbl.className = "chk-item" + (isC ? " checked" : "");
+    const cb = document.createElement("input");
+    cb.type = "checkbox";
+    cb.checked = isC;
+    cb.onchange = (e) => {
+      if (e.target.checked) chkSet.add(idx); else chkSet.delete(idx);
+      lbl.classList.toggle("checked", e.target.checked);
+      localStorage.setItem(CHK_KEY, JSON.stringify([...chkSet]));
+    };
+    const sp = document.createElement("span");
+    sp.textContent = txt;
+    lbl.appendChild(cb);
+    lbl.appendChild(sp);
+    cl.appendChild(lbl);
+  });
+  p2.appendChild(chkCard);
+
+  updateProgress();
+})();
+</script>
+</body>
+</html>
