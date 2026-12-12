@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+<title>Wann Lomba — Guidebook_1BRB8Mp7L1</title>
+<style>
+  :root {
+    --bg: #060913; --bg-2: #0c1224; --surface: rgba(15, 23, 42, 0.84); --surface-2: rgba(30, 41, 59, 0.68);
+    --border: rgba(99, 102, 241, 0.22); --border-hi: rgba(34, 211, 238, 0.45);
+    --text: #f8fafc; --muted: #94a3b8; --soft: #cbd5e1;
+    --accent: #6366f1; --accent-2: #22d3ee; --accent-3: #a855f7;
+    --ok: #10b981; --warn: #f59e0b; --danger: #ef4444;
+    --pill-bg: rgba(34, 211, 238, 0.12); --pill-txt: #67e8f9;
+    --shadow: 0 12px 32px rgba(0, 0, 0, 0.32);
+    --fs-body: 0.92rem;
+  }
+  [data-theme="light"] {
+    --bg: #f1f5f9; --bg-2: #e2e8f0; --surface: rgba(255, 255, 255, 0.92); --surface-2: #f8fafc;
+    --border: rgba(79, 70, 229, 0.16); --border-hi: rgba(8, 145, 178, 0.45);
+    --text: #0f172a; --muted: #64748b; --soft: #334155;
+    --accent: #4f46e5; --accent-2: #0891b2; --accent-3: #9333ea;
+    --ok: #059669; --warn: #d97706; --danger: #dc2626;
+    --pill-bg: #e0f2fe; --pill-txt: #0369a1;
+    --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { overflow-x: hidden; }
+  body {
+    margin: 0; font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.55; min-height: 100dvh;
+    background-image:
+      radial-gradient(600px circle at 10% 0%, rgba(99, 102, 241, 0.18), transparent 55%),
+      radial-gradient(500px circle at 92% 8%, rgba(34, 211, 238, 0.14), transparent 50%),
+      radial-gradient(500px circle at 50% 100%, rgba(168, 85, 247, 0.10), transparent 55%);
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 14px 14px 86px; }
+
+  /* Sticky Top Navbar */
+  .topbar {
+    position: sticky; top: 8px; z-index: 40;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 10px 14px; border-radius: 16px; margin-bottom: 14px;
+    background: var(--surface); border: 1px solid var(--border);
+    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); box-shadow: var(--shadow);
+  }
+  .brand-wrap { display: flex; align-items: center; gap: 9px; min-width: 0; }
+  .brand-logo {
+    width: 34px; height: 34px; border-radius: 10px; flex-shrink: 0;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    display: grid; place-items: center; font-size: 1.1rem; color: #fff;
+    box-shadow: 0 4px 14px rgba(99, 102, 241, 0.4);
+  }
+  .brand-txt { min-width: 0; }
+  .brand-name { font-size: 1.05rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; }
+  .brand-name span { background: linear-gradient(90deg, var(--accent-2), var(--accent-3)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .brand-sub { font-size: 0.72rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px; }
+  .actions { display: flex; gap: 6px; align-items: center; flex-shrink: 0; }
+  .btn {
+    border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+    padding: 7px 11px; border-radius: 10px; font-weight: 600; font-size: 0.8rem;
+    cursor: pointer; transition: 0.16s ease; text-decoration: none;
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    white-space: nowrap;
+  }
+  .btn:hover { border-color: var(--border-hi); transform: translateY(-1px); }
+  .btn:active { transform: scale(0.97); }
+  .btn-icon { padding: 7px 9px; }
+  .btn-primary { background: linear-gradient(135deg, var(--accent), #4338ca); border-color: transparent; color: #fff; box-shadow: 0 4px 14px rgba(99, 102, 241, 0.35); }
+  .btn-ok { background: var(--ok); border-color: var(--ok); color: #fff; }
+  .btn-ghost { background: transparent; }
+
+  /* Bento Metadata Card */
+  .meta-box {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+    padding: 14px; margin-bottom: 14px; backdrop-filter: blur(12px); box-shadow: var(--shadow);
+  }
+  .meta-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  @media (max-width: 640px) { .meta-grid { grid-template-columns: 1fr; } }
+  .meta-item {
+    background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px;
+    padding: 9px 12px; display: flex; flex-direction: column; gap: 3px;
+  }
+  .meta-item.wide { grid-column: 1 / -1; }
+  .meta-item.deadline { border-color: rgba(245, 158, 11, 0.45); background: rgba(245, 158, 11, 0.08); }
+  .meta-k { font-size: 0.68rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent-2); display: flex; justify-content: space-between; align-items: center; }
+  .meta-item.deadline .meta-k { color: var(--warn); }
+  .meta-v { font-size: 0.85rem; color: var(--text); font-weight: 600; word-break: break-word; }
+  .mini-copy { border: none; background: transparent; color: var(--muted); cursor: pointer; font-size: 0.72rem; padding: 0 4px; font-weight: 700; }
+  .mini-copy:hover { color: var(--accent-2); }
+
+  /* Progress */
+  .prog-wrap { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); }
+  .prog-label { font-size: 0.78rem; color: var(--muted); margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; font-weight: 600; }
+  .prog-pct { color: var(--accent-2); font-weight: 800; }
+  .prog-bar { height: 8px; border-radius: 99px; background: var(--surface-2); overflow: hidden; border: 1px solid var(--border); }
+  .prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--ok)); transition: width 0.3s cubic-bezier(.4,0,.2,1); }
+
+  /* Segmented Tab Bar (Always 1 Clean Row) */
+  .tabs {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+    padding: 5px; margin-bottom: 14px; backdrop-filter: blur(12px);
+  }
+  .tab {
+    padding: 9px 6px; border-radius: 10px; border: none; background: transparent;
+    color: var(--muted); font-weight: 700; cursor: pointer; font-size: 0.78rem;
+    transition: 0.18s; display: flex; align-items: center; justify-content: center; gap: 5px;
+    text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .tab.active {
+    background: linear-gradient(135deg, rgba(99,102,241,0.22), rgba(34,211,238,0.16));
+    color: var(--text); border: 1px solid var(--border-hi); box-shadow: 0 4px 12px rgba(0,0,0,0.16);
+  }
+  .tab-badge { font-size: 0.68rem; padding: 1px 6px; border-radius: 99px; background: var(--surface-2); color: var(--accent-2); }
+
+  /* Toolbar Search & Filter */
+  .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; align-items: center; }
+  .search-inp {
+    flex: 1; min-width: 190px; padding: 9px 13px; border-radius: 11px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--text); font-size: 0.86rem; outline: none;
+  }
+  .search-inp:focus { border-color: var(--accent-2); }
+  .filter-group { display: flex; gap: 5px; }
+  .fchip {
+    padding: 6px 10px; border-radius: 9px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--muted); font-size: 0.75rem; font-weight: 700; cursor: pointer;
+  }
+  .fchip.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+  .page { display: none; }
+  .page.active { display: grid; gap: 12px; }
+
+  /* Copywriting Cards */
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+    padding: 14px 16px; transition: 0.2s ease; backdrop-filter: blur(10px);
+    box-shadow: 0 4px 18px rgba(0,0,0,0.12);
+  }
+  .card.done { border-color: rgba(16, 185, 129, 0.55); background: linear-gradient(180deg, rgba(16,185,129,0.06), var(--surface)); }
+  .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+  .card-title-wrap { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 180px; }
+  .num-badge {
+    width: 26px; height: 26px; border-radius: 8px; flex-shrink: 0;
+    background: rgba(99, 102, 241, 0.18); border: 1px solid var(--border);
+    color: var(--accent-2); font-size: 0.75rem; font-weight: 800; display: grid; place-items: center;
+  }
+  .card.done .num-badge { background: rgba(16,185,129,0.2); border-color: var(--ok); color: var(--ok); }
+  .card-title { font-weight: 800; font-size: 0.96rem; color: var(--text); line-height: 1.3; }
+  .wc-tag { font-size: 0.7rem; color: var(--muted); font-weight: 600; background: var(--surface-2); padding: 2px 7px; border-radius: 99px; border: 1px solid var(--border); }
+  .card-btns { display: flex; gap: 5px; flex-wrap: wrap; }
+  .rich-body { display: grid; gap: 7px; font-size: var(--fs-body); color: var(--soft); }
+  .big-stat {
+    background: linear-gradient(135deg, rgba(99,102,241,0.16), rgba(34,211,238,0.12));
+    border: 1px solid var(--border-hi); border-radius: 11px; padding: 8px 12px;
+    color: var(--text); font-weight: 800; font-size: 1rem;
+  }
+  .chart-box {
+    background: var(--surface-2); border-left: 3px solid var(--accent-2);
+    border-radius: 8px; padding: 7px 11px; font-size: 0.84rem; color: var(--text);
+  }
+  .line-txt { white-space: pre-wrap; word-break: break-word; }
+
+  /* Visual & Shape */
+  .vis-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; }
+  .vis-tag {
+    display: inline-block; font-size: 0.68rem; font-weight: 800; letter-spacing: 0.05em;
+    text-transform: uppercase; padding: 2px 8px; border-radius: 6px;
+    background: rgba(168, 85, 247, 0.16); color: #d8b4fe; margin-bottom: 6px;
+  }
+  [data-theme="light"] .vis-tag { color: #7e22ce; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: var(--pill-bg); color: var(--pill-txt); border: 1px solid rgba(34,211,238,0.28);
+    padding: 5px 12px; border-radius: 99px; font-weight: 700; font-size: 0.82rem; margin: 4px 6px 4px 0;
+    cursor: pointer; transition: 0.15s;
+  }
+  .pill:hover { transform: translateY(-1px); border-color: var(--accent-2); }
+  .pill.used { background: rgba(16,185,129,0.18); color: var(--ok); border-color: var(--ok); }
+
+  /* Assets & Checklist */
+  .qr-box { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+  .qr-img { width: 150px; height: 150px; border-radius: 14px; background: #fff; padding: 8px; box-shadow: 0 6px 20px rgba(0,0,0,0.2); }
+  .chk-item {
+    display: flex; align-items: center; gap: 10px; padding: 9px 11px; border-radius: 11px;
+    background: var(--surface-2); border: 1px solid var(--border); cursor: pointer; font-size: 0.86rem;
+  }
+  .chk-item input { accent-color: var(--ok); width: 16px; height: 16px; }
+  .chk-item.checked { opacity: 0.65; text-decoration: line-through; }
+
+  .toast {
+    position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%) translateY(14px);
+    background: var(--ok); color: #fff; padding: 9px 18px; border-radius: 99px;
+    font-weight: 700; font-size: 0.84rem; opacity: 0; transition: 0.2s ease; pointer-events: none; z-index: 99;
+    box-shadow: 0 8px 24px rgba(16,185,129,0.4); white-space: nowrap;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="brand-wrap">
+      <div class="brand-logo">⚡</div>
+      <div class="brand-txt">
+        <div class="brand-name">Wann <span>Lomba</span></div>
+        <div class="brand-sub" id="brandSlug">Workspace Studio</div>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn btn-icon" onclick="cycleFontSize()" title="Ukuran Teks">Aa</button>
+      <button class="btn btn-icon" onclick="toggleTheme()" title="Tema Gelap/Terang">🌓</button>
+      <button class="btn btn-icon" onclick="resetProgress()" title="Reset Progres">🔄</button>
+      <button class="btn btn-primary" onclick="copyAll()">📋 Salin Semua</button>
+    </div>
+  </div>
+
+  <div class="meta-box">
+    <div class="meta-grid" id="metaGrid"></div>
+    <div class="prog-wrap">
+      <div class="prog-label">
+        <span>Progres Tempel ke Canva</span>
+        <span><span class="prog-pct" id="progPct">0%</span> · <span id="progTxt">0/0 blok</span></span>
+      </div>
+      <div class="prog-bar"><div class="prog-fill" id="progFill"></div></div>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab(0)">📝 Copywriting <span class="tab-badge" id="cntBadge">0</span></button>
+    <button class="tab" onclick="switchTab(1)">🎨 Visual & Shape</button>
+    <button class="tab" onclick="switchTab(2)">📦 Aset & QR</button>
+  </div>
+
+  <div class="page active" id="page0">
+    <div class="toolbar">
+      <input class="search-inp" id="searchBox" placeholder="🔍 Cari blok atau kata kunci..." oninput="filterCards()" />
+      <div class="filter-group">
+        <button class="fchip active" onclick="setFilter('all', this)">Semua</button>
+        <button class="fchip" onclick="setFilter('todo', this)">Belum</button>
+        <button class="fchip" onclick="setFilter('done', this)">Selesai</button>
+      </div>
+    </div>
+    <div id="cardsWrap" style="display:grid;gap:12px;"></div>
+  </div>
+  <div class="page" id="page1"></div>
+  <div class="page" id="page2"></div>
+</div>
+<div class="toast" id="toast">✅ Tersalin!</div>
+
+<script>
+const DATA = {"slug": "Guidebook_1BRB8Mp7L1", "meta": ["Jenis & Ukuran : Poster Infografis A3 (29,7 x 42 cm / 3508 x 4961 px, Portrait)", "Tema : Sinergi dan Inovasi Keilmuan K3 Berbasis Nilai Keislaman dalam Membangun Budaya K3 yang Adaptif dan Berkelanjutan", "Sub Tema : Integrasi Prinsip Hifz al-Nafs (Menjaga Jiwa) dalam sistem Manajemen K3 Modern", "Judul : Lebih dari Centang Kertas: Mengunci Keselamatan Kerja melalui Hifz al-Nafs", "Deadline : 31 Desember 2026 (jam tutup tidak disebutkan di guidebook)"], "sections": ["Naskah hasil QA yang Anda tempel belum dapat difinalisasi menjadi naskah siap salin untuk Canva karena terdapat kekosongan utama berikut:\n\n1. **Belum ada teks copywriting isi (Blok 1/10–10/10):** Bagian C pada hasil QA masih berstatus `[NASKAH BELUM DAPAT DISUSUN]` karena masukan sebelumnya baru berupa kerangka Persiapan Awal (Giliran [0]), bukan draf jadi beserta data terverifikasi.\n2. **Satu-satunya kalimat final yang tersedia hanyalah Judul Utama.**\n\nAgar tidak mengarang fakta maupun angka, berikut hanya **Judul Utama** dan **kerangka judul blok** yang sudah dirapikan sesuai aturan Anda (pemisah 28 tanda `=` dengan 1 baris kosong sebelum dan sesudah, tanpa blok kode, tanpa baris Sumber/Sitasi, serta tanpa tag `[PERLU TAMBAHAN DATA: ...]`):\n\nJudul\nLebih dari Centang Kertas: Mengunci Keselamatan Kerja melalui Hifz al-Nafs", "Latar Belakang\n(Belum ada naskah isi pada hasil QA)", "Apa Itu Hifz al-Nafs?\n(Belum ada naskah isi pada hasil QA)", "Tahukah Kamu?\n(Belum ada naskah isi dan Big Number pada hasil QA)", "Faktanya!\n(Belum ada naskah isi dan Big Number pada hasil QA)", "Mengapa Kepatuhan Kertas Rapuh?\n(Belum ada naskah isi 4 poin pada hasil QA)", "Cara Kerja Amanah Jiwa / 4 Tahap Siklus Selamat\n(Belum ada naskah isi pada hasil QA; di audit disarankan dilebur menjadi 1 blok mekanisme atau dipisahkan tegas fokusnya)", "Kontras Kertas dan Amanah\n(Belum ada naskah isi 4 pasang perbandingan pada hasil QA)", "Protokol Selamat Pekerja Muda\n(Belum ada naskah isi poin aksi pada hasil QA)", "Kesimpulan\n(Belum ada naskah isi pada hasil QA)\n\n---\n\n**Langkah berikutnya:** Silakan tempelkan draf copywriting lengkap (atau hasil QA dari naskah yang sudah terisi Blok 1/10–10/10 beserta datanya) agar saya dapat langsung memoles diksi sesuai EYD V dan merapikan seluruh isinya hingga siap tempel ke Canva. (Catatan: atur istilah *Hifz al-Nafs* dengan format cetak miring langsung di Canva)."], "shape": "**BAGIAN 1 — 🎨 Saran Visual per Section (Canva)**\n- **Judul**: Tipografi 2 lapis kontras + ilustrasi hero utama.\n- **Latar Belakang**: Kartu sudut membulat (rounded box) + ikon penjelas.\n- **Apa Itu Hifz al-Nafs?**: Kartu sudut membulat (rounded box) + ikon penjelas.\n- **Tahukah Kamu?**: 2-3 Kartu Big Number angka raksasa / grafik donat.\n- **Faktanya!**: 1 Banner Big Number kontras / Ikon Rasio (gunakan Grafik Batang/Garis jika naskah final kelak memuat `Data Grafik:` lengkap).\n- **Mengapa Kepatuhan Kertas Rapuh?**: Grid 2x2 kartu berikon untuk 4 poin tantangan.\n- **Cara Kerja Amanah Jiwa / 4 Tahap Siklus Selamat**: Alur panah bernomor atau siklus lingkaran 4 tahap.\n- **Kontras Kertas dan Amanah**: Split Versus (VS) dua kolom warna kontras untuk 4 pasang perbandingan.\n- **Protokol Selamat Pekerja Muda**: Kartu huruf akronim dengan huruf di dalam lingkaran/bintang.\n- **Kesimpulan**: Banner persegi panjang penuh + QR Daftar Pustaka.\n\n**BAGIAN 2 — 🖍️ Shape Infografis (Highlight Pill 2-3 Kata)**\n**[Judul]**\nCentang Kertas, Mengunci Keselamatan Kerja, Hifz al-Nafs\n\n*(Catatan kekosongan naskah: 2 section krusial lainnya belum dapat diekstrak frasa 2-3 katanya karena seluruh blok isi dari Latar Belakang hingga Kesimpulan pada Naskah Final masih berstatus belum memiliki teks copywriting.)*", "driveUrl": "https://drive.google.com/drive/folders/1vGi9GtmVypvKb-L0ucZ1QPDDGYunEAQ6?usp=sharing", "logoUrls": ["https://drive.google.com/drive/folders/1__RmuDO_dA_99twlbqmgxwPgqv2aWQFS"], "dapusUrl": "", "qrDataUri": ""};
+const STORE_KEY = "wann_lomba_v3_" + DATA.slug;
+const PILL_KEY = "wann_lomba_pills_" + DATA.slug;
+const CHK_KEY = "wann_lomba_chk_" + DATA.slug;
+
+let copiedSet = new Set(JSON.parse(localStorage.getItem(STORE_KEY) || "[]"));
+let usedPills = new Set(JSON.parse(localStorage.getItem(PILL_KEY) || "[]"));
+let chkSet = new Set(JSON.parse(localStorage.getItem(CHK_KEY) || "[]"));
+let activeFilter = "all";
+let fontSizes = ["0.92rem", "1.02rem", "0.84rem"];
+let fontIdx = 0;
+
+function safeHttpUrl(u) {
+  if (typeof u !== "string") return "";
+  const t = u.trim();
+  if (!/^https?:\/\//i.test(t)) return "";
+  return t.replace(/["<>`']/g, "");
+}
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg || "✅ Tersalin ke clipboard!";
+  t.classList.add("show");
+  setTimeout(() => t.classList.remove("show"), 1800);
+}
+
+function toggleTheme() {
+  const cur = document.documentElement.getAttribute("data-theme");
+  document.documentElement.setAttribute("data-theme", cur === "dark" ? "light" : "dark");
+}
+
+function cycleFontSize() {
+  fontIdx = (fontIdx + 1) % fontSizes.length;
+  document.documentElement.style.setProperty("--fs-body", fontSizes[fontIdx]);
+  showToast("🔡 Ukuran teks diperbarui");
+}
+
+function switchTab(idx) {
+  document.querySelectorAll(".tab").forEach((el, i) => el.classList.toggle("active", i === idx));
+  document.querySelectorAll(".page").forEach((el, i) => el.classList.toggle("active", i === idx));
+}
+
+function updateProgress() {
+  const tot = DATA.sections.length;
+  const done = copiedSet.size;
+  const pct = tot ? Math.round(done * 100 / tot) : 0;
+  document.getElementById("progTxt").textContent = `${done}/${tot} blok`;
+  document.getElementById("progPct").textContent = `${pct}%`;
+  document.getElementById("progFill").style.width = `${pct}%`;
+}
+
+function resetProgress() {
+  copiedSet.clear();
+  localStorage.removeItem(STORE_KEY);
+  document.querySelectorAll("#cardsWrap .card").forEach(c => c.classList.remove("done"));
+  document.querySelectorAll(".btn-done-mark").forEach(b => { b.className = "btn btn-done-mark"; b.textContent = "📋 Salin Isi"; });
+  updateProgress();
+  filterCards();
+  showToast("🔄 Progres direset!");
+}
+
+async function copyText(txt, idx, markMsg) {
+  try { await navigator.clipboard.writeText(txt); }
+  catch {
+    const ta = document.createElement("textarea");
+    ta.value = txt; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove();
+  }
+  if (idx !== undefined) {
+    copiedSet.add(idx);
+    localStorage.setItem(STORE_KEY, JSON.stringify([...copiedSet]));
+    const card = document.getElementById("card_" + idx);
+    const btn = document.getElementById("btn_" + idx);
+    if (card) card.classList.add("done");
+    if (btn) { btn.className = "btn btn-ok btn-done-mark"; btn.textContent = "✅ Tersalin"; }
+    updateProgress();
+    filterCards();
+  }
+  showToast(markMsg || "✅ Tersalin ke clipboard!");
+}
+
+function toggleDone(idx) {
+  const card = document.getElementById("card_" + idx);
+  const btn = document.getElementById("btn_" + idx);
+  if (copiedSet.has(idx)) {
+    copiedSet.delete(idx);
+    if (card) card.classList.remove("done");
+    if (btn) { btn.className = "btn btn-done-mark"; btn.textContent = "📋 Salin Isi"; }
+  } else {
+    copiedSet.add(idx);
+    if (card) card.classList.add("done");
+    if (btn) { btn.className = "btn btn-ok btn-done-mark"; btn.textContent = "✅ Tersalin"; }
+  }
+  localStorage.setItem(STORE_KEY, JSON.stringify([...copiedSet]));
+  updateProgress();
+  filterCards();
+}
+
+function copyAll() {
+  copyText(DATA.sections.join("\n\n============================\n\n"), undefined, "✅ Semua blok tersalin!");
+}
+
+function setFilter(mode, el) {
+  activeFilter = mode;
+  document.querySelectorAll(".fchip").forEach(b => b.classList.remove("active"));
+  if (el) el.classList.add("active");
+  filterCards();
+}
+
+function filterCards() {
+  const q = document.getElementById("searchBox").value.toLowerCase().trim();
+  document.querySelectorAll("#cardsWrap .card").forEach(c => {
+    const isDone = c.classList.contains("done");
+    const matchText = !q || c.dataset.search.includes(q);
+    const matchMode = activeFilter === "all" || (activeFilter === "done" && isDone) || (activeFilter === "todo" && !isDone);
+    c.style.display = matchText && matchMode ? "" : "none";
+  });
+}
+
+function pickVisualBadge(line) {
+  const l = line.toLowerCase();
+  if (l.includes("grafik") || l.includes("sumbu")) return ["📊", "CHART / GRAFIK"];
+  if (l.includes("versus") || l.includes("vs")) return ["🆚", "SPLIT VERSUS"];
+  if (l.includes("big number") || l.includes("angka") || l.includes("donat")) return ["🔢", "BIG NUMBER"];
+  if (l.includes("siklus") || l.includes("alur") || l.includes("panah") || l.includes("roadmap")) return ["🔄", "FLOW / ROADMAP"];
+  if (l.includes("grid") || l.includes("2x2") || l.includes("4 kartu")) return ["🧩", "GRID 2×2"];
+  if (l.includes("akronim")) return ["🔠", "AKRONIM"];
+  if (l.includes("qr") || l.includes("banner")) return ["🏁", "PENUTUP & QR"];
+  return ["🎨", "VISUAL CARD"];
+}
+
+function renderRichBody(container, secLines) {
+  const bodyLines = secLines.slice(1);
+  const linesToRender = bodyLines.length ? bodyLines : secLines;
+  let i = 0;
+  while (i < linesToRender.length) {
+    const ln = linesToRender[i].trim();
+    if (!ln) { i++; continue; }
+    if (/^big number\s*:/i.test(ln)) {
+      let val = ln.replace(/^big number\s*:/i, "").trim();
+      if (!val && i + 1 < linesToRender.length) { val = linesToRender[i + 1].trim(); i++; }
+      const box = document.createElement("div");
+      box.className = "big-stat";
+      box.textContent = "🔢 " + val;
+      container.appendChild(box);
+    } else if (/^(data grafik|sumbu x|sumbu y|x-axis|y-axis)/i.test(ln)) {
+      const box = document.createElement("div");
+      box.className = "chart-box";
+      box.textContent = "📊 " + ln;
+      container.appendChild(box);
+    } else {
+      const div = document.createElement("div");
+      div.className = "line-txt";
+      div.textContent = linesToRender[i];
+      container.appendChild(div);
+    }
+    i++;
+  }
+}
+
+(function init() {
+  document.getElementById("brandSlug").textContent = "Folder: Data-" + DATA.slug;
+  document.getElementById("cntBadge").textContent = DATA.sections.length;
+
+  // Bento Metadata
+  const mg = document.getElementById("metaGrid");
+  DATA.meta.forEach(line => {
+    const parts = line.split(":");
+    const key = (parts[0] || "").trim();
+    const val = parts.slice(1).join(":").trim() || line;
+    const isDl = key.toLowerCase().includes("deadline");
+    const isWide = key.toLowerCase().includes("tema") || key.toLowerCase().includes("judul");
+    const item = document.createElement("div");
+    item.className = "meta-item" + (isDl ? " deadline" : "") + (isWide ? " wide" : "");
+    item.innerHTML = `<div class="meta-k"><span>${isDl ? "⏰ " : ""}${key.replace(/</g, "&lt;")}</span><button class="mini-copy" title="Salin">📋 Salin</button></div><div class="meta-v"></div>`;
+    item.querySelector(".meta-v").textContent = val;
+    item.querySelector(".mini-copy").onclick = () => copyText(val, undefined, `✅ ${key} tersalin!`);
+    mg.appendChild(item);
+  });
+
+  // Tab 1: Copywriting Cards
+  const cw = document.getElementById("cardsWrap");
+  DATA.sections.forEach((sec, idx) => {
+    const lines = sec.split("\n");
+    const title = lines[0] || `Blok ${idx + 1}`;
+    const bodyOnly = lines.slice(1).join("\n").trim() || sec;
+    const wc = sec.trim().split(/\s+/).filter(Boolean).length;
+    const isDone = copiedSet.has(idx);
+    const card = document.createElement("div");
+    card.className = "card" + (isDone ? " done" : "");
+    card.id = "card_" + idx;
+    card.dataset.search = sec.toLowerCase();
+    card.innerHTML = `
+      <div class="card-head">
+        <div class="card-title-wrap">
+          <div class="num-badge">${String(idx + 1).padStart(2, "0")}</div>
+          <div>
+            <div class="card-title">${title.replace(/</g, "&lt;")}</div>
+            <span class="wc-tag">${wc} kata</span>
+          </div>
+        </div>
+        <div class="card-btns">
+          <button class="btn ${isDone ? "btn-ok" : ""} btn-done-mark" id="btn_${idx}">${isDone ? "✅ Tersalin" : "📋 Salin Isi"}</button>
+          <button class="btn" id="btn_full_${idx}">📑 +Judul</button>
+          <button class="btn btn-icon btn-ghost" id="btn_chk_${idx}" title="Tandai Selesai">✓</button>
+        </div>
+      </div>
+      <div class="rich-body"></div>
+    `;
+    renderRichBody(card.querySelector(".rich-body"), lines);
+    card.querySelector(`#btn_${idx}`).onclick = () => copyText(bodyOnly, idx, "✅ Isi blok tersalin!");
+    card.querySelector(`#btn_full_${idx}`).onclick = () => copyText(sec, idx, "✅ Judul + isi tersalin!");
+    card.querySelector(`#btn_chk_${idx}`).onclick = () => toggleDone(idx);
+    cw.appendChild(card);
+  });
+
+  // Tab 2: Visual & Shape Studio
+  const p1 = document.getElementById("page1");
+  const rawShape = DATA.shape;
+  const parts = rawShape.split(/BAGIAN 2[^\n]*/i);
+  const visPart = (parts[0] || "").replace(/\*?BAGIAN 1[^\n]*\n?/i, "").trim();
+  const pillPart = (parts[1] || "").trim();
+
+  const visGrid = document.createElement("div");
+  visGrid.className = "vis-grid";
+  visPart.split("\n").filter(l => l.trim().startsWith("-") || l.includes(":")).forEach(line => {
+    const clean = line.replace(/^[-•*]\s*/, "").replace(/\*\*/g, "").trim();
+    if (!clean) return;
+    const [ico, tag] = pickVisualBadge(clean);
+    const sp = clean.split(":");
+    const head = sp[0].trim();
+    const desc = sp.slice(1).join(":").trim() || clean;
+    const c = document.createElement("div");
+    c.className = "card";
+    c.innerHTML = `<div class="vis-tag">${ico} ${tag}</div><div class="card-title" style="margin-bottom:6px;">${head.replace(/</g, "&lt;")}</div><div class="line-txt" style="font-size:0.86rem;color:var(--soft);">${desc.replace(/</g, "&lt;")}</div>`;
+    visGrid.appendChild(c);
+  });
+  if (visGrid.children.length) p1.appendChild(visGrid);
+
+  const pillCard = document.createElement("div");
+  pillCard.className = "card";
+  pillCard.innerHTML = `<div class="card-head"><div class="card-title">🖍️ Shape Highlight Pill (Tap untuk salin & tandai)</div><button class="btn" id="btnCopyPillAll">📋 Salin Semua</button></div><div id="pillArea"></div>`;
+  pillCard.querySelector("#btnCopyPillAll").onclick = () => copyText(pillPart || rawShape, undefined, "✅ Semua Shape tersalin!");
+  const pa = pillCard.querySelector("#pillArea");
+  const pillSource = pillPart || rawShape;
+  pillSource.split("\n").forEach(line => {
+    const t = line.trim();
+    if (!t) return;
+    if (t.startsWith("**") && t.endsWith("**")) {
+      const h = document.createElement("div");
+      h.style.cssText = "font-weight:800;margin-top:12px;margin-bottom:4px;color:var(--accent-2);font-size:0.88rem;";
+      h.textContent = t.replace(/\*\*/g, "");
+      pa.appendChild(h);
+    } else if (t.includes(",")) {
+      const row = document.createElement("div");
+      t.split(",").forEach(ph => {
+        const cleanPh = ph.trim();
+        if (!cleanPh) return;
+        const sp = document.createElement("span");
+        sp.className = "pill" + (usedPills.has(cleanPh) ? " used" : "");
+        sp.textContent = (usedPills.has(cleanPh) ? "✓ " : "") + cleanPh;
+        sp.onclick = () => {
+          usedPills.add(cleanPh);
+          localStorage.setItem(PILL_KEY, JSON.stringify([...usedPills]));
+          sp.classList.add("used");
+          sp.textContent = "✓ " + cleanPh;
+          copyText(cleanPh, undefined, `✅ "${cleanPh}" tersalin!`);
+        };
+        row.appendChild(sp);
+      });
+      pa.appendChild(row);
+    } else {
+      const d = document.createElement("div");
+      d.className = "line-txt";
+      d.style.cssText = "font-size:0.86rem;color:var(--muted);";
+      d.textContent = t.replace(/\*\*/g, "");
+      pa.appendChild(d);
+    }
+  });
+  p1.appendChild(pillCard);
+
+  // Tab 3: Aset, QR, Dapus & Pre-Submit Checklist
+  const p2 = document.getElementById("page2");
+  const qrCard = document.createElement("div");
+  qrCard.className = "card";
+  let qrHtml = `<div class="card-head"><div class="card-title">🔗 Aset Lomba, QR & Daftar Pustaka</div><button class="btn" id="btnCopyFolder">📁 Salin Nama Folder</button></div><div class="qr-box">`;
+  if (DATA.qrDataUri) {
+    qrHtml += `<img class="qr-img" src="${DATA.qrDataUri}" alt="QR Daftar Pustaka" />`;
+  }
+  qrHtml += `<div style="display:flex;flex-wrap:wrap;gap:8px;flex:1;">`;
+  if (DATA.qrDataUri) {
+    qrHtml += `<a class="btn btn-primary" href="${DATA.qrDataUri}" download="QR_Daftar_Pustaka_${DATA.slug}.png">⬇️ Download QR PNG</a>`;
+  }
+  const safeDapus = safeHttpUrl(DATA.dapusUrl);
+  if (safeDapus) {
+    qrHtml += `<a class="btn" href="${safeDapus}" target="_blank" rel="noopener noreferrer">📄 Buka Daftar_Pustaka.pdf</a>`;
+  }
+  const safeDrive = safeHttpUrl(DATA.driveUrl);
+  if (safeDrive) {
+    qrHtml += `<a class="btn" href="${safeDrive}" target="_blank" rel="noopener noreferrer">📂 Buka Google Drive</a>`;
+  }
+  DATA.logoUrls.forEach((u, i) => {
+    const su = safeHttpUrl(u);
+    if (su) qrHtml += `<a class="btn" href="${su}" target="_blank" rel="noopener noreferrer">🏷️ Logo Wajib ${i + 1}</a>`;
+  });
+  qrHtml += `</div></div>`;
+  qrCard.innerHTML = qrHtml;
+  qrCard.querySelector("#btnCopyFolder").onclick = () => copyText("Data-" + DATA.slug, undefined, "✅ Nama folder tersalin!");
+  p2.appendChild(qrCard);
+
+  // Checklist Pra-Submit
+  const chkItems = [
+    "Ukuran kanvas & rasio sesuai ketentuan guidebook",
+    "Semua logo wajib terpasang rapi & tidak terpotong",
+    "QR Code Daftar Pustaka terpasang & sudah dites scan",
+    "Bahasa (EYD V / English Grammar) & angka sudah dicek ulang",
+    "Export resolusi tinggi (PDF/PNG) & nama file sesuai aturan lomba"
+  ];
+  const chkCard = document.createElement("div");
+  chkCard.className = "card";
+  chkCard.innerHTML = `<div class="card-head"><div class="card-title">✅ Checklist Pra-Submit Lomba</div></div><div id="chkList" style="display:grid;gap:8px;"></div>`;
+  const cl = chkCard.querySelector("#chkList");
+  chkItems.forEach((txt, idx) => {
+    const lbl = document.createElement("label");
+    const isC = chkSet.has(idx);
+    lbl.className = "chk-item" + (isC ? " checked" : "");
+    lbl.innerHTML = `<input type="checkbox" ${isC ? "checked" : ""} /><span>${txt}</span>`;
+    lbl.querySelector("input").onchange = (e) => {
+      if (e.target.checked) chkSet.add(idx); else chkSet.delete(idx);
+      lbl.classList.toggle("checked", e.target.checked);
+      localStorage.setItem(CHK_KEY, JSON.stringify([...chkSet]));
+    };
+    cl.appendChild(lbl);
+  });
+  p2.appendChild(chkCard);
+
+  updateProgress();
+})();
+</script>
+</body>
+</html>
